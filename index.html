@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medical Opinion</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Check before you decide: a doctor-checked second opinion in your language, from Cell Health Medical Centre, Bengaluru.">
+<meta name="theme-color" content="#0b5a31">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+/* Medical Opinion. No server, no tracking, no ads, no commission.
+   LOOK: white ground, deep green header band,
+   saffron accent, big tap targets, strong red for danger. Dark mode follows the phone.
+   SIZE: each language is its own small file in lang/, loaded only when picked.
+   Answers stay in the phone's memory only until the person sends them on WhatsApp. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0b1a12;--soft:#4a5a50;--line:#c9d6cd;--panel:#f1f6f2;--green:#0b6b3a;--band:#0b5a31;--saffron:#ff9933;--okbg:#dff5e7;--amberbg:#fff1cc;--redbg:#ffe0dc;--amber:#8a5a00;--red:#b3170a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1410;--ink:#f2f7f3;--soft:#b9c8bd;--line:#33463a;--panel:#16211b;--green:#3fcf82;--okbg:#11361f;--amberbg:#3a2e08;--redbg:#45140e;--amber:#ffc94d;--red:#ff7a6b}}
+*{box-sizing:border-box;min-width:0}
+html.big{font-size:125%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans","Noto Sans Kannada","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--band);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+.top{display:block}
+.brand{margin:0;font-size:1.7rem;line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.tag{margin:2px 0 0;font-size:.9rem;opacity:.92}
+.tools{display:block;margin-top:10px}
+.tools button{display:inline-block;width:auto;height:44px;vertical-align:middle;margin:0 8px 0 0;min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+.tools button[aria-pressed=true],.tools button[aria-expanded=true]{background:#fff;color:var(--band)}
+.langs{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:12px}
+.langs.open{display:grid}
+.langs button{min-height:52px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:var(--band)}
+#draft{display:none;background:var(--saffron);color:#1a0f00;font-weight:700;font-size:.9rem;padding-block:8px;margin:0}
+body.is-draft #draft{display:block}
+main{padding-bottom:40px}
+.screen{display:none}
+.screen.on{display:block}
+.intro{font-size:1.05rem;margin:16px 0 4px}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:var(--bg)}
+h1{font-size:1.4rem;line-height:1.3;margin:0 0 10px}
+h2{font-size:1.2rem;line-height:1.3;margin:0 0 8px}
+ol,ul{padding-left:22px;margin:6px 0}
+li{margin:0 0 10px}
+/* Home: one big tile per service. */
+a.svc{display:block;position:relative;padding-left:84px;text-decoration:none;color:inherit;border:3px solid var(--green);background:var(--okbg)}
+.svc .ic{position:absolute;left:16px;top:16px;width:56px;font-size:2.4rem;line-height:1.2;text-align:center}
+.svc h2{margin:2px 0 0;color:var(--green);font-size:1.3rem}
+.svc p{margin:0}
+.svc .go2{display:block;margin-top:6px;font-weight:800;color:var(--green);font-size:1.1rem}
+div.svc{display:block;position:relative;padding-left:84px;border-style:dashed;background:var(--panel)}
+div.svc h2{color:var(--soft)}
+div.svc .ic{opacity:.6}
+.soon{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.03em;background:var(--saffron);color:#1a0f00;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.promise{font-weight:800;color:var(--green);background:var(--okbg);border-radius:12px;padding:10px 12px;margin:12px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;text-align:center;border-radius:14px;padding:8px 14px;font:inherit;font-weight:800;font-size:1.15rem;margin:12px 0 0;cursor:pointer;text-decoration:none}
+.primary{background:var(--green);color:var(--bg);border:0}
+.ghost{background:var(--bg);color:var(--green);border:2px solid var(--green);font-weight:700;font-size:1.05rem;min-height:52px}
+.danger{background:var(--red);color:#fff;border:0}
+.flag{border:3px solid var(--red);background:var(--redbg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.q{display:block;font-weight:700;font-size:1.05rem;margin:16px 0 6px}
+input[type=text],input[type=number],input[type=date],textarea{width:100%;min-height:52px;font:inherit;font-size:1.05rem;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:84px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:2px solid var(--line);border-radius:22px;padding:0 14px;background:var(--bg);font-size:1rem;cursor:pointer}
+.chips label:has(input:checked){border-color:var(--green);background:var(--okbg);font-weight:700}
+.chips input{margin:0;accent-color:var(--green);width:18px;height:18px}
+#illOther{margin-top:10px}
+.note{font-size:.92rem;color:var(--soft)}
+.blank{color:var(--red);font-weight:700}
+pre.msg{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.92rem;font-family:inherit}
+.report h3{font-size:1.05rem;margin:16px 0 6px;color:var(--green)}
+.report h3:first-of-type{font-size:1.2rem}
+footer{color:var(--soft);font-size:.85rem;padding-block:20px 32px;border-top:2px solid var(--line);margin-top:20px}
+footer a{color:var(--green)}
+/* Access code, case number, report list. */
+.codein{font-size:1.6rem!important;letter-spacing:.18em;text-align:center;font-weight:800}
+.err{color:var(--red);font-weight:700}
+#proto{margin:0;padding:8px 16px;background:#fff3cd;color:#4a3700;border-bottom:3px solid #d99a00;text-align:center;font-weight:800;font-size:.95rem}
+.caseid{border:2px dashed var(--green);background:var(--okbg);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.caseid b{display:block;font-size:1.5rem;letter-spacing:.08em;color:var(--green)}
+.pick{position:relative;overflow:hidden}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.rep{border:2px solid var(--line);border-radius:12px;padding:10px;margin:12px 0;position:relative;min-height:112px}
+.rep .th{position:absolute;left:10px;top:10px;width:76px;height:92px;border-radius:8px;object-fit:cover;background:var(--panel);border:1px solid var(--line);display:block;text-align:center;line-height:92px;font-weight:800;color:var(--soft)}
+.rep .body{margin-left:88px}
+.rep .num{font-weight:800;color:var(--green)}
+.rep select{width:100%;min-height:48px;font:inherit;font-size:1rem;padding:6px 8px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 8px}
+.rep .chips label{min-height:40px;font-size:.95rem;padding:0 10px}
+.rep .rm{display:block;width:auto;margin:4px 0 0 auto;background:none;border:0;color:var(--red);font:inherit;font-weight:700;text-decoration:underline;padding:6px 0;cursor:pointer}
+.fee{border:2px solid var(--green);border-radius:12px;padding:12px;margin:12px 0}
+.fee b{display:block;font-size:2rem;color:var(--green)}
+.okmsg{background:var(--okbg);border-radius:10px;padding:10px 12px;font-weight:800;color:var(--green)}
+.warn{border-left:5px solid var(--saffron);background:var(--amberbg);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:.95rem}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media(max-width:420px){.brand{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div><p class="brand">Medical Opinion</p><p class="tag">Cell Health Medical Centre, Bengaluru</p></div>
+    <div class="tools">
+      <button type="button" id="langBtn" aria-expanded="false" aria-controls="langs" aria-label="Language">🌐 <span id="langName">ಕನ್ನಡ</span></button>
+      <button type="button" id="bigtext" aria-pressed="false" aria-label="Large text">A+</button>
+    </div>
+  </div>
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="mr" lang="mr">मराठी</button>
+    <button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="te" lang="te">తెలుగు</button><button type="button" data-lang="en" lang="en">English</button>
+  </div>
+</div></header>
+<p id="proto" data-t="proto"></p>
+<p id="draft"><span class="wrap" style="display:block" data-t="draft"></span></p>
+
+<main class="wrap">
+
+<!-- HOME: choose a service. Second opinion is live; Health Check and Doctors come later. -->
+<section class="screen" id="home">
+  <p class="intro" data-t="appIntro"></p>
+  <a class="card svc" href="#so">
+    <span class="ic" aria-hidden="true">🩺</span>
+    <h2 data-t="svc" id="svcName"></h2>
+    <p data-t="svcDesc"></p>
+    <span class="go2" aria-hidden="true">→</span>
+  </a>
+  <div class="card svc" aria-disabled="true">
+    <span class="ic" aria-hidden="true">🧪</span>
+    <h2><span data-t="hc"></span><span class="soon" data-t="soon"></span></h2>
+    <p data-t="hcDesc"></p>
+  </div>
+  <div class="card svc" aria-disabled="true">
+    <span class="ic" aria-hidden="true">👨‍⚕️</span>
+    <h2><span data-t="dr"></span><span class="soon" data-t="soon"></span></h2>
+    <p data-t="drDesc"></p>
+  </div>
+</section>
+
+<!-- SECOND OPINION: what it is -->
+<section class="screen" id="so">
+  <div class="card">
+    <h1 data-t="h1"></h1>
+    <p data-t="example"></p>
+    <ol>
+      <li data-t="s1"></li>
+      <li data-t="s2"></li>
+      <li data-t="s3"></li>
+    </ol>
+    <p class="promise" data-t="nocomm"></p>
+    <a class="btn primary" href="#check" data-t="start"></a>
+    <a class="btn ghost" href="#sample" data-t="seeSample"></a>
+  </div>
+  <div class="card">
+    <h2 data-t="notTitle"></h2>
+    <ul>
+      <li data-t="not1"></li>
+      <li data-t="not2"></li>
+      <li data-t="not3"></li>
+    </ul>
+    <a class="btn ghost" href="#home" data-t="back"></a>
+  </div>
+</section>
+
+<!-- RED-FLAG CHECK -->
+<section class="screen" id="check">
+  <div class="card flag">
+    <h2 data-t="chkTitle"></h2>
+    <ul>
+      <li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li>
+      <li data-t="f5"></li><li data-t="f6"></li><li data-t="f7"></li><li data-t="f8"></li>
+    </ul>
+    <div class="row">
+      <a class="btn danger" href="#hospital" data-t="yes"></a>
+      <a class="btn ghost" href="#consent" data-t="no"></a>
+    </div>
+  </div>
+</section>
+
+<!-- GO TO HOSPITAL -->
+<section class="screen" id="hospital">
+  <div class="card flag">
+    <h1 data-t="hospTitle"></h1>
+    <a class="btn danger" href="tel:108" data-t="call108"></a>
+    <a class="btn ghost" href="#so" data-t="back"></a>
+  </div>
+</section>
+
+<!-- CONSENT -->
+<section class="screen" id="consent">
+  <div class="card">
+    <h2 data-t="conTitle"></h2>
+    <p class="note" data-t="conSub"></p>
+    <ol>
+      <li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li><li data-t="c4"></li>
+      <li data-t="c5"></li><li data-t="c6"></li><li data-t="c7" data-html></li><li data-t="c8"></li>
+    </ol>
+    <label class="q" data-t="who"></label>
+    <div class="chips">
+      <label><input type="radio" name="who" value="self" checked><span data-t="whoSelf"></span></label>
+      <label><input type="radio" name="who" value="family, has their agreement"><span data-t="whoFamily"></span></label>
+    </div>
+    <label class="q" data-t="improve"></label>
+    <div class="chips">
+      <label><input type="radio" name="improve" value="yes"><span data-t="yes"></span></label>
+      <label><input type="radio" name="improve" value="no" checked><span data-t="no"></span></label>
+    </div>
+    <a class="btn primary" href="#intake" id="agreeBtn" data-t="agree"></a>
+    <a class="btn ghost" href="#so" data-t="back"></a>
+  </div>
+</section>
+
+<!-- ACCESS CODE: a number given by Cell Health. Checked on this phone against the list in CONFIG. -->
+<section class="screen" id="code">
+  <div class="card">
+    <h2 data-t="codeTitle"></h2>
+    <p class="note" data-t="codeSub"></p>
+    <p class="warn">Prototype test code: 1210 2026</p>
+    <input type="text" id="codeIn" class="codein" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="0000 0000" aria-labelledby="codeTitleLbl">
+    <p class="err" id="codeBad" style="display:none" data-t="codeBad"></p>
+    <button class="btn primary" type="button" id="codeGo" data-t="codeGo"></button>
+    <a class="btn ghost" href="#consent" data-t="back"></a>
+  </div>
+</section>
+
+<!-- INTAKE -->
+<section class="screen" id="intake">
+  <div class="card">
+    <div class="caseid"><span data-t="caseLabel"></span><b class="caseNo"></b><span class="note" data-t="caseNote"></span></div>
+    <h2 data-t="inTitle"></h2>
+    <p class="note" data-t="inSub"></p>
+    <form id="f" autocomplete="off">
+      <label class="q" for="pname" data-t="pname"></label>
+      <input type="text" id="pname" autocomplete="off">
+      <p class="err" id="pnameBad" style="display:none" data-t="needName"></p>
+      <label class="q" for="age" data-t="age"></label>
+      <input type="number" id="age" inputmode="numeric" min="0" max="120">
+      <label class="q" data-t="sex"></label>
+      <div class="chips">
+        <label><input type="radio" name="sex" value="man"><span data-t="man"></span></label>
+        <label><input type="radio" name="sex" value="woman"><span data-t="woman"></span></label>
+      </div>
+      <label class="q" for="q" data-t="q"></label>
+      <textarea id="q"></textarea>
+      <label class="q" for="said" data-t="said"></label>
+      <textarea id="said"></textarea>
+      <label class="q" for="when" data-t="when"></label>
+      <input type="date" id="when">
+      <label class="q" for="now" data-t="now"></label>
+      <textarea id="now"></textarea>
+      <label class="q" data-t="ill"></label>
+      <div class="chips" id="ill">
+        <label><input type="checkbox" value="sugar"><span data-t="ill1"></span></label>
+        <label><input type="checkbox" value="BP"><span data-t="ill2"></span></label>
+        <label><input type="checkbox" value="thyroid"><span data-t="ill3"></span></label>
+        <label><input type="checkbox" value="heart"><span data-t="ill4"></span></label>
+        <label><input type="checkbox" value="kidney"><span data-t="ill5"></span></label>
+        <label><input type="checkbox" value="asthma"><span data-t="ill6"></span></label>
+      </div>
+      <input type="text" id="illOther" data-ph="other">
+      <label class="q" for="allergy" data-t="allergy"></label>
+      <input type="text" id="allergy">
+      <div id="preg" style="display:none">
+        <label class="q" data-t="preg"></label>
+        <div class="chips">
+          <label><input type="radio" name="preg" value="pregnant"><span data-t="pregY"></span></label>
+          <label><input type="radio" name="preg" value="breastfeeding"><span data-t="bf"></span></label>
+          <label><input type="radio" name="preg" value="no"><span data-t="none"></span></label>
+        </div>
+      </div>
+      <label class="q" data-t="rlang"></label>
+      <div class="chips">
+        <label><input type="radio" name="lang" value="Kannada" checked>ಕನ್ನಡ</label>
+        <label><input type="radio" name="lang" value="Hindi">हिंदी</label>
+        <label><input type="radio" name="lang" value="English">English</label>
+      </div>
+      <label class="q" data-t="voice"></label>
+      <div class="chips">
+        <label><input type="radio" name="voice" value="yes" checked><span data-t="yes"></span></label>
+        <label><input type="radio" name="voice" value="no"><span data-t="no"></span></label>
+      </div>
+    </form>
+    <a class="btn primary" href="#scan" id="toScan" data-t="next"></a>
+    <a class="btn ghost" href="#consent" data-t="back"></a>
+  </div>
+</section>
+
+<!-- SCAN: photos or PDFs of reports. They stay on this phone until the person sends them. -->
+<section class="screen" id="scan">
+  <div class="card">
+    <div class="caseid"><span data-t="caseLabel"></span><b class="caseNo"></b></div>
+    <h2 data-t="scanTitle"></h2>
+    <p class="note" data-t="scanSub"></p>
+    <label class="btn primary pick"><span data-t="takePhoto"></span><input type="file" id="camIn" accept="image/*" capture="environment"></label>
+    <label class="btn ghost pick"><span data-t="fromGallery"></span><input type="file" id="galIn" accept="image/*" multiple></label>
+    <label class="btn ghost pick"><span data-t="pdfFile"></span><input type="file" id="fileIn" accept="application/pdf,.pdf" multiple></label>
+    <p class="note" data-t="pdfTip"></p>
+    <p class="note" id="repCount"></p>
+    <div id="reps"></div>
+    <p class="warn" id="filmWarn" style="display:none" data-t="filmNote"></p>
+    <p class="warn" id="nameWarn" style="display:none" data-t="nameWarn"></p>
+    <a class="btn primary" href="#pay" data-t="next"></a>
+    <a class="btn ghost" href="#intake" data-t="back"></a>
+  </div>
+</section>
+
+<!-- PAY: the fee depends on the reports. TEST MODE ONLY: no money moves. -->
+<section class="screen" id="pay">
+  <div class="card">
+    <div class="caseid"><span data-t="caseLabel"></span><b class="caseNo"></b></div>
+    <h2 data-t="payTitle"></h2>
+    <p class="note" data-t="paySub"></p>
+    <div class="fee"><span id="feeWhy"></span><b id="feeAmt"></b></div>
+    <p class="note" data-t="nocomm"></p>
+    <p class="warn" id="payTestNote" data-t="payTestNote"></p>
+    <button class="btn primary" type="button" id="payBtn"></button>
+    <p class="okmsg" id="paidMsg" style="display:none" data-t="paidOK"></p>
+    <a class="btn primary" href="#send" id="toSend" style="display:none" data-t="next"></a>
+    <a class="btn ghost" href="#scan" data-t="back"></a>
+  </div>
+</section>
+
+<!-- SEND -->
+<section class="screen" id="send">
+  <div class="card">
+    <h2 data-t="sendTitle"></h2>
+    <p data-t="sendBody"></p>
+    <div class="caseid"><span data-t="caseLabel"></span><b class="caseNo"></b></div>
+    <pre class="msg" id="msg"></pre>
+    <a class="btn primary" id="waBtn" target="_blank" rel="noopener" data-t="wa"></a>
+    <p class="note blank" id="waMissing" style="display:none" data-t="waMissing"></p>
+    <button class="btn primary" type="button" id="shareBtn" data-t="sendPhotos"></button>
+    <p class="warn" id="shareNo" style="display:none" data-t="shareNo"></p>
+    <button class="btn ghost" type="button" id="copyBtn" data-t="copy"></button>
+    <a class="btn ghost" href="#pay" data-t="back"></a>
+    <button class="btn ghost" type="button" id="newCase" data-t="newCase"></button>
+    <p class="note" data-t="nosave"></p>
+  </div>
+</section>
+
+<!-- SAMPLE REPORT: opens with the result, so it can be read out on a call -->
+<section class="screen" id="sample">
+  <div class="card report">
+    <p class="note" data-t="smpLabel"></p>
+    <h3 data-t="hShort"></h3>
+    <p data-t="smpShort"></p>
+    <h3 data-t="hQ"></h3>
+    <p data-t="smpQ"></p>
+    <h3 data-t="hSaw"></h3>
+    <ul>
+      <li data-t="saw1"></li><li data-t="saw2"></li><li data-t="saw3"></li><li data-t="saw4"></li><li data-t="saw5"></li>
+    </ul>
+    <h3 data-t="hAsk"></h3>
+    <ol>
+      <li data-t="ask1"></li><li data-t="ask2"></li><li data-t="ask3"></li>
+      <li data-t="ask4"></li><li data-t="ask5"></li><li data-t="ask6"></li>
+    </ol>
+    <h3 data-t="hHosp"></h3>
+    <p data-t="smpHosp"></p>
+    <h3 data-t="hSign"></h3>
+    <p><span data-t="doctor"></span>: <span class="blank" data-cfg="doctorName">___</span> · KMC Reg. No.: <span class="blank" data-cfg="kmcNo">___</span></p>
+    <p class="note" data-t="disc"></p>
+    <a class="btn primary" href="#check" data-t="start"></a>
+    <a class="btn ghost" href="#so" data-t="back"></a>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Medical Opinion · Cell Health Medical Centre, Bengaluru · <a href="privacy.html" data-t="privacy"></a></footer>
+
+<script>
+/* Each language lives in its own file in lang/ and is loaded only when picked.
+   English is always loaded: it is the fallback if a line is ever missing. */
+var STR = {}; var DRAFT_LANGS = ['hi','mr','ta','te'];
+</script>
+<script src="lang/en.js"></script>
+<script>
+/* ---- Settings: fill these in before launch. Blank means "not decided yet". ---- */
+var CONFIG = {
+  // PROTOTYPE: shows "Prototype, not for patients" at the top of every screen.
+  // Set to false only when the service really opens to patients.
+  prototype: true,
+  whatsappNumber: "",   // e.g. "9198xxxxxxxx" (country code, no + or spaces)
+  doctorName: "",
+  kmcNo: "",
+  keepMonths: "",       // how many months files are kept (consent point 7)
+
+  // ACCESS CODES. Each line is one code Cell Health has given out, stored only as a
+  // scrambled fingerprint (the code itself is never written here). To stop a code,
+  // delete its line and publish again. "until" is the last day it works.
+  // Make new codes with tools/code-maker.html (kept outside the app, never published).
+  // If this list is empty the app asks for no code.
+  accessCodes: [
+    // DEMO CODE ONLY (1210 2026). This page is public: a code checked inside it is not real protection.
+    { h: "d495b3a7bb4bf622fd5e544a862e2ece5020809ebe8b55acd6d6c24b4ad565a0", until: "2027-03-31", who: "demo" }
+  ],
+
+  // SECOND AI OPINION (later). The Google key must never be put in this app: anyone
+  // can read an app's files. It will live on our own small server; this is that
+  // server's address. Empty = not connected, and the app sends nothing anywhere.
+  reviewServer: "",
+
+  // FEES in rupees. PROPOSED, not yet decided by Dr Krishna. The highest tier among the
+  // reports applies. Changing a fee is a one-line edit here.
+  fees: {
+    basic:   { rs: 99,  for: ["blood","ecg","rx","other"] },
+    scan:    { rs: 299, for: ["scanrep","echo","dis","film"] },
+    complex: { rs: 499, for: ["angio"] },
+    complexIfReports: 4   // 4 or more reports also count as complex
+  },
+
+  // PAYMENT. "test" = no money moves; the Pay button only marks the case as paid.
+  // For real use this becomes the payment page of the gateway account (PayU or
+  // Razorpay), and the team releases the opinion only after the gateway confirms.
+  payment: { mode: "test", payPage: "" }
+};
+if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (protoEl) protoEl.style.display = 'none'; }
+
+(function(){
+  var LANGS = ['kn','hi','mr','ta','te','en'];
+  var NAMES = { kn:'ಕನ್ನಡ', hi:'हिंदी', mr:'मराठी', ta:'தமிழ்', te:'తెలుగు', en:'English' };
+  // Report languages offered for now; Marathi, Tamil, Telugu default to English until reviewed.
+  var REPORT_DEFAULT = { kn:'Kannada', hi:'Hindi' };
+  var uiLang = 'kn';
+  var langBtn = document.getElementById('langBtn'), langs = document.getElementById('langs');
+
+  function t(k){ return (STR[uiLang] && STR[uiLang][k]) || STR.en[k] || ''; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function blank(v){ return v ? esc(v) : '<span class="blank">___</span>'; }
+
+  function fillCfg(){
+    document.querySelectorAll('[data-cfg]').forEach(function(el){
+      var v = CONFIG[el.getAttribute('data-cfg')];
+      if (v) { el.textContent = v; el.classList.remove('blank'); }
+    });
+  }
+
+  // Fetch one language file the first time it is needed. If it can't load
+  // (no internet and never opened before), the screen stays in English.
+  function loadLang(l, done){
+    if (STR[l]) { done(); return; }
+    var sc = document.createElement('script');
+    sc.src = 'lang/' + l + '.js';
+    sc.onload = done; sc.onerror = done;
+    document.head.appendChild(sc);
+  }
+
+  function apply(l){
+    uiLang = STR[l] ? l : 'en';
+    document.documentElement.lang = uiLang;
+    document.getElementById('langName').textContent = NAMES[uiLang];
+    langs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === uiLang)); });
+    document.body.classList.toggle('is-draft', DRAFT_LANGS.indexOf(uiLang) >= 0);
+    document.querySelectorAll('[data-t]').forEach(function(el){
+      var k = el.getAttribute('data-t');
+      if (k === 'c7') el.innerHTML = esc(t(k)).replace('{keep}', blank(CONFIG.keepMonths));
+      else el.textContent = t(k);
+    });
+    document.querySelectorAll('[data-ph]').forEach(function(el){ el.placeholder = t(el.getAttribute('data-ph')); });
+    document.title = 'Medical Opinion · ' + t('svc');
+    var want = REPORT_DEFAULT[uiLang] || 'English';
+    document.querySelectorAll('input[name=lang]').forEach(function(r){ r.checked = (r.value === want); });
+    if (document.getElementById('send').classList.contains('on')) buildMessage();
+    showCase(); updateReps();
+    if (document.getElementById('pay').classList.contains('on')) drawPay();
+  }
+
+  function setLang(l){
+    if (LANGS.indexOf(l) < 0) l = 'kn';
+    loadLang(l, function(){ apply(l); });
+  }
+  window.setLang = setLang;
+
+  fillCfg();
+  var saved = null;
+  try { saved = localStorage.getItem('mo-lang'); } catch(e) {}
+  setLang(saved || 'kn');
+
+  langBtn.addEventListener('click', function(){
+    var open = !langs.classList.contains('open');
+    langs.classList.toggle('open', open);
+    langBtn.setAttribute('aria-expanded', String(open));
+  });
+  langs.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-lang]'); if (!b) return;
+    var l = b.getAttribute('data-lang');
+    setLang(l); try{ localStorage.setItem('mo-lang', l); }catch(err){}
+    langs.classList.remove('open'); langBtn.setAttribute('aria-expanded','false');
+  });
+
+  // Large text. Remembered on this phone only.
+  var big = document.getElementById('bigtext');
+  function setBig(on){ document.documentElement.classList.toggle('big', on); big.setAttribute('aria-pressed', String(on)); }
+  try { setBig(localStorage.getItem('mo-big') === '1'); } catch(e) {}
+  big.addEventListener('click', function(){
+    var on = !document.documentElement.classList.contains('big'); setBig(on);
+    try{ localStorage.setItem('mo-big', on ? '1' : '0'); }catch(e){}
+  });
+
+  // ---------- Access code ----------
+  // A code is 8 digits. The app keeps only a scrambled fingerprint of each code
+  // (PBKDF2, the same method banks use for stored passwords), so reading the app's
+  // files does not reveal the codes. This is a door lock, not a safe: stopping a
+  // code at once, everywhere, needs a server. Removing it from CONFIG and publishing
+  // again stops it the next time the app updates.
+  var codeOK = false, codeWho = '';
+  var DIGIT0 = [0x30, 0x0CE6, 0x0966, 0x0C66, 0x0BE6]; // Arabic, Kannada, Devanagari, Telugu, Tamil
+  function digitsOnly(s){
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      for (var j = 0; j < DIGIT0.length; j++) if (c >= DIGIT0[j] && c <= DIGIT0[j] + 9) { out += String(c - DIGIT0[j]); break; }
+    }
+    return out;
+  }
+  function codeHash(code){
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveBits']).then(function(key){
+      return crypto.subtle.deriveBits({ name:'PBKDF2', salt: enc.encode('medical-opinion-v1'), iterations: 60000, hash:'SHA-256' }, key, 256);
+    }).then(function(bits){
+      return Array.prototype.map.call(new Uint8Array(bits), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+  function findCode(h){
+    var list = CONFIG.accessCodes || [];
+    for (var i = 0; i < list.length; i++) if (list[i].h === h && (!list[i].until || list[i].until >= today())) return list[i];
+    return null;
+  }
+  function needCode(){ return (CONFIG.accessCodes || []).length > 0 && !codeOK; }
+  // A code that worked before is remembered as its fingerprint only, and checked
+  // against the list again each time, so a removed or expired code stops working.
+  try {
+    var rem = localStorage.getItem('mo-code');
+    if (rem) { var hit = findCode(rem); if (hit) { codeOK = true; codeWho = hit.who || ''; } else localStorage.removeItem('mo-code'); }
+  } catch(e) {}
+  var codeIn = document.getElementById('codeIn'), codeBad = document.getElementById('codeBad');
+  function tryCode(){
+    var d = digitsOnly(codeIn.value);
+    codeBad.style.display = 'none';
+    if (d.length !== 8 || !window.crypto || !crypto.subtle) { codeBad.style.display = 'block'; return Promise.resolve(false); }
+    return codeHash(d).then(function(h){
+      var hit = findCode(h);
+      if (!hit) { codeBad.style.display = 'block'; return false; }
+      codeOK = true; codeWho = hit.who || '';
+      try { localStorage.setItem('mo-code', h); } catch(e) {}
+      codeIn.value = '';
+      location.hash = '#intake'; show();
+      return true;
+    });
+  }
+  document.getElementById('codeGo').addEventListener('click', function(){ tryCode(); });
+  codeIn.addEventListener('keydown', function(e){ if (e.key === 'Enter') tryCode(); });
+  window.__tryCode = tryCode;
+
+  // ---------- Case number ----------
+  // 8 random digits plus a check digit (Luhn, as on bank cards), so a mistyped
+  // number is caught. Made on this phone; a server would also make sure no two
+  // cases ever share a number.
+  var caseId = '';
+  function luhnDigit(d){
+    var sum = 0;
+    for (var i = 0; i < d.length; i++) {
+      var n = +d[d.length - 1 - i];
+      if (i % 2 === 0) { n *= 2; if (n > 9) n -= 9; }
+      sum += n;
+    }
+    return String((10 - sum % 10) % 10);
+  }
+  function newCaseId(){
+    var a = new Uint32Array(1), d;
+    do { crypto.getRandomValues(a); d = String(a[0] % 100000000); } while (d.length < 8 || d[0] === '0');
+    caseId = d + luhnDigit(d);
+  }
+  function caseShown(){ return caseId ? caseId.slice(0,4) + '-' + caseId.slice(4,8) + '-' + caseId.slice(8) : ''; }
+  function showCase(){ document.querySelectorAll('.caseNo').forEach(function(el){ el.textContent = caseShown(); }); }
+  window.__luhnOK = function(id){ id = String(id).replace(/\D/g,''); return luhnDigit(id.slice(0,-1)) === id.slice(-1); };
+
+  // ---------- Reports ----------
+  // Photos and PDFs stay in this phone's memory only while the app is open.
+  // They leave the phone only when the person sends them.
+  var TYPES = ['blood','scanrep','angio','echo','ecg','rx','dis','film','other'];
+  var reps = [];
+  function addFiles(list){
+    Array.prototype.forEach.call(list || [], function(f){
+      if (!f) return;
+      var r = { file: f, type: '', name: '', url: '', small: false };
+      if (/^image\//.test(f.type) && window.URL && URL.createObjectURL) {
+        try { r.url = URL.createObjectURL(f); } catch(e) {}
+      }
+      reps.push(r);
+    });
+    drawReps();
+  }
+  function drawReps(){
+    var box = document.getElementById('reps'); box.innerHTML = '';
+    reps.forEach(function(r, i){
+      var d = document.createElement('div'); d.className = 'rep';
+      var th;
+      if (r.url) {
+        th = document.createElement('img'); th.alt = ''; th.src = r.url;
+        th.onload = function(){ if (th.naturalWidth && Math.max(th.naturalWidth, th.naturalHeight) < 1000) { r.small = true; drawSmall(d); } };
+      } else { th = document.createElement('span'); th.textContent = /pdf/i.test(r.file.type) ? 'PDF' : 'FILE'; }
+      th.className = 'th'; d.appendChild(th);
+      var b = document.createElement('div'); b.className = 'body';
+      var num = document.createElement('div'); num.className = 'num'; num.textContent = '#' + (i+1) + ' · ' + caseShown();
+      b.appendChild(num);
+      var lab = document.createElement('label'); lab.className = 'q'; lab.setAttribute('data-t','rType'); lab.textContent = t('rType');
+      var sel = document.createElement('select'); sel.setAttribute('aria-label', t('rType'));
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '—'; sel.appendChild(o0);
+      TYPES.forEach(function(k){ var o = document.createElement('option'); o.value = k; o.setAttribute('data-t','t_'+k); o.textContent = t('t_'+k); if (r.type === k) o.selected = true; sel.appendChild(o); });
+      sel.addEventListener('change', function(){ r.type = sel.value; updateReps(); });
+      lab.htmlFor = sel.id = 'rt' + i;
+      b.appendChild(lab); b.appendChild(sel);
+      var ch = document.createElement('div'); ch.className = 'chips';
+      ['on','off'].forEach(function(v){
+        var l = document.createElement('label');
+        var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'rn' + i; inp.value = v; if (r.name === v) inp.checked = true;
+        inp.addEventListener('change', function(){ r.name = v; updateReps(); });
+        var sp = document.createElement('span'); sp.setAttribute('data-t', v === 'on' ? 'nameOn' : 'nameOff'); sp.textContent = t(v === 'on' ? 'nameOn' : 'nameOff');
+        l.appendChild(inp); l.appendChild(sp); ch.appendChild(l);
+      });
+      b.appendChild(ch);
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.setAttribute('data-t','remove'); rm.textContent = t('remove');
+      rm.addEventListener('click', function(){ if (r.url) { try { URL.revokeObjectURL(r.url); } catch(e) {} } reps.splice(i,1); drawReps(); });
+      b.appendChild(rm);
+      d.appendChild(b);
+      if (r.small) drawSmall(d);
+      box.appendChild(d);
+    });
+    updateReps();
+  }
+  function drawSmall(d){
+    if (d.querySelector('.small')) return;
+    var w = document.createElement('p'); w.className = 'warn small'; w.setAttribute('data-t','smallNote'); w.textContent = t('smallNote');
+    d.querySelector('.body').appendChild(w);
+  }
+  function updateReps(){
+    var c = document.getElementById('repCount');
+    if (!c || !reps) return; // apply() can run before this part of the script has started
+    c.textContent = reps.length ? t('nReports').replace('{n}', reps.length) : t('noReports');
+    document.getElementById('filmWarn').style.display = reps.some(function(r){ return r.type === 'film'; }) ? 'block' : 'none';
+    document.getElementById('nameWarn').style.display = reps.some(function(r){ return r.name !== 'on'; }) ? 'block' : 'none';
+  }
+  ['camIn','galIn','fileIn'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('change', function(){ addFiles(el.files); el.value = ''; });
+  });
+  window.__addFiles = addFiles;
+
+  // Patient's name is needed so every report can be matched to the right person.
+  document.getElementById('toScan').addEventListener('click', function(e){
+    var ok = !!val('pname');
+    document.getElementById('pnameBad').style.display = ok ? 'none' : 'block';
+    if (!ok) { e.preventDefault(); document.getElementById('pname').focus(); }
+  });
+
+  // ---------- Fee and payment (test mode) ----------
+  var paid = false;
+  function feeTier(){
+    var F = CONFIG.fees, tier = 'basic';
+    reps.forEach(function(r){
+      if (F.complex.for.indexOf(r.type) >= 0) tier = 'complex';
+      else if (F.scan.for.indexOf(r.type) >= 0 && tier === 'basic') tier = 'scan';
+    });
+    if (reps.length >= F.complexIfReports) tier = 'complex';
+    return tier;
+  }
+  function feeRs(){ return CONFIG.fees[feeTier()].rs; }
+  function drawPay(){
+    document.getElementById('feeWhy').textContent = t('fee_' + feeTier());
+    document.getElementById('feeAmt').textContent = '₹' + feeRs();
+    var test = CONFIG.payment.mode !== 'live';
+    document.getElementById('payTestNote').style.display = test ? 'block' : 'none';
+    document.getElementById('payBtn').textContent = t(test ? 'payTest' : 'payLive').replace('{fee}', '₹' + feeRs());
+    document.getElementById('payBtn').style.display = paid ? 'none' : '';
+    document.getElementById('paidMsg').style.display = paid ? 'block' : 'none';
+    document.getElementById('toSend').style.display = paid ? '' : 'none';
+  }
+  document.getElementById('payBtn').addEventListener('click', function(){
+    if (CONFIG.payment.mode === 'live' && CONFIG.payment.payPage) {
+      // Real payments: the gateway's own page; confirmation comes back to our server.
+      window.open(CONFIG.payment.payPage, '_blank', 'noopener');
+      return;
+    }
+    paid = true; paidFee = feeRs(); drawPay();
+  });
+  var paidFee = 0;
+
+  // ---------- Screens ----------
+  // Screens by address (#home, #so, #check ...). Consent, then the access code,
+  // then the form. The danger-sign check and the hospital screen never need a code.
+  var consented = false;
+  var GATED = ['code','intake','scan','send'];
+  function show(){
+    var id = (location.hash || '#home').slice(1);
+    if (!document.getElementById(id) || !document.getElementById(id).classList.contains('screen')) id = 'home';
+    if (GATED.indexOf(id) >= 0 && !consented) id = 'consent';
+    else if (id !== 'code' && GATED.indexOf(id) >= 0 && needCode()) id = 'code';
+    if (id === 'code' && !needCode() && consented) id = 'intake';
+    if (id === 'intake' && !caseId) { newCaseId(); showCase(); }
+    if ((id === 'scan' || id === 'pay' || id === 'send') && !val('pname')) id = 'intake';
+    if (id === 'send' && !paid) id = 'pay';
+    if (paid && paidFee !== feeRs()) { paid = false; if (id === 'send') id = 'pay'; }
+    if (id === 'pay') drawPay();
+    if (id === 'scan') updateReps();
+    if (id === 'send') buildMessage();
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    try { window.scrollTo(0,0); } catch(e) {}
+  }
+  document.getElementById('agreeBtn').addEventListener('click', function(){ consented = true; });
+  window.addEventListener('hashchange', show);
+
+  // Pregnancy question only for women.
+  document.querySelectorAll('input[name=sex]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var w = document.querySelector('input[name=sex][value=woman]').checked;
+      document.getElementById('preg').style.display = w ? 'block' : 'none';
+      if (!w) document.querySelectorAll('input[name=preg]').forEach(function(p){ p.checked = false; });
+    });
+  });
+
+  function val(id){ return (document.getElementById(id).value || '').trim(); }
+  function radio(n){ var r = document.querySelector('input[name="'+n+'"]:checked'); return r ? r.value : ''; }
+
+  // The message uses English labels so our team can read it whatever the app language.
+  // What the person typed is sent exactly as typed.
+  function buildMessage(){
+    var ill = Array.prototype.map.call(document.querySelectorAll('#ill input:checked'), function(c){ return c.value; });
+    if (val('illOther')) ill.push(val('illOther'));
+    var lines = [
+      'Medical Opinion · ' + t('svc') + ' (app language: ' + uiLang + ')',
+      'Case number: ' + caseShown(),
+      'Patient name (as on reports): ' + (val('pname') || '-'),
+      'Access: ' + (codeWho || (needCode() ? '-' : 'no code needed')),
+      'Consent: I agree. For: ' + radio('who'),
+      'May use my case, name removed, to improve the service: ' + radio('improve'),
+      'Age: ' + (val('age') || '-') + ' · Sex: ' + (radio('sex') || '-'),
+      'Main question: ' + (val('q') || '-'),
+      'What the doctor said: ' + (val('said') || '-'),
+      'When: ' + (val('when') || '-'),
+      'Trouble now: ' + (val('now') || '-'),
+      'Other illness: ' + (ill.join(', ') || '-'),
+      'Allergy: ' + (val('allergy') || '-')
+    ];
+    if (radio('preg')) lines.push('Pregnant / breastfeeding: ' + radio('preg'));
+    lines.push('Report language: ' + radio('lang') + ' · Voice note: ' + radio('voice'));
+    lines.push('Fee: ₹' + feeRs() + ' (' + feeTier() + ') · Payment: ' + (paid ? (CONFIG.payment.mode === 'live' ? 'paid' : 'TEST MODE, no money taken') : 'not paid'));
+    lines.push('Reports (' + reps.length + '):');
+    reps.forEach(function(r, i){
+      lines.push('  ' + (i+1) + '. ' + (r.type ? STR.en['t_' + r.type] : 'type not given') +
+        ' · patient name on it: ' + (r.name === 'on' ? 'yes' : r.name === 'off' ? 'NO' : 'not checked') +
+        ' · file ' + fileName(r, i));
+    });
+    lines.push('Report photos follow in this chat, named with the case number.');
+    var text = lines.join('\n');
+    document.getElementById('msg').textContent = text;
+    var wa = document.getElementById('waBtn');
+    if (CONFIG.whatsappNumber) {
+      wa.href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(text);
+      wa.removeAttribute('aria-disabled'); wa.style.pointerEvents = ''; wa.style.opacity = '';
+      document.getElementById('waMissing').style.display = 'none';
+    } else {
+      wa.removeAttribute('href'); wa.setAttribute('aria-disabled','true'); wa.style.pointerEvents = 'none'; wa.style.opacity = '.45';
+      document.getElementById('waMissing').style.display = 'block';
+    }
+  }
+
+  function fileName(r, i){
+    var ext = (r.file.name.match(/\.([A-Za-z0-9]{1,5})$/) || [,''])[1].toLowerCase() || (/pdf/i.test(r.file.type) ? 'pdf' : 'jpg');
+    return caseId + '-R' + (i+1) + '-' + (r.type || 'report') + '.' + ext;
+  }
+  // Hands the report photos to the phone's own share sheet (WhatsApp, etc.),
+  // each renamed with the case number so they cannot be mixed with another case.
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var no = document.getElementById('shareNo'); no.style.display = 'none';
+    if (!reps.length) { no.textContent = t('noReports'); no.style.display = 'block'; return; }
+    var files = [];
+    try { files = reps.map(function(r, i){ var n = fileName(r, i); return new File([r.file], n, { type: r.file.type || (/\.pdf$/.test(n) ? 'application/pdf' : 'image/jpeg') }); }); } catch(e) {}
+    if (files.length && navigator.canShare && navigator.canShare({ files: files }) && navigator.share) {
+      navigator.share({ files: files, title: caseShown() }).catch(function(){});
+    } else { no.textContent = t('shareNo'); no.style.display = 'block'; }
+  });
+
+  // Start a new case: clears this person's form and reports from the phone's memory.
+  // Two taps, so one stray tap does not lose the case.
+  var nc = document.getElementById('newCase'), ncArmed = false;
+  nc.addEventListener('click', function(){
+    if (!ncArmed) { ncArmed = true; nc.textContent = t('newCaseSure'); return; }
+    ncArmed = false; nc.textContent = t('newCase');
+    document.getElementById('f').reset();
+    document.getElementById('pname').value = '';
+    reps.forEach(function(r){ if (r.url) { try { URL.revokeObjectURL(r.url); } catch(e) {} } });
+    reps = []; drawReps(); paid = false; paidFee = 0;
+    newCaseId(); showCase();
+    location.hash = '#intake'; show();
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var txt = document.getElementById('msg').textContent, b = this;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ b.textContent = t('copied'); }, function(){});
+  });
+
+  show();
+
+  // Works offline after the first visit.
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
+</body>
+</html>
