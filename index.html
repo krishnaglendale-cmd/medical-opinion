@@ -20,7 +20,7 @@
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1410;--ink:#f2f7f3;--soft:#b9c8bd;--line:#33463a;--panel:#16211b;--green:#3fcf82;--okbg:#11361f;--amberbg:#3a2e08;--redbg:#45140e;--amber:#ffc94d;--red:#ff7a6b}}
 *{box-sizing:border-box;min-width:0}
 html.big{font-size:125%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans","Noto Sans Kannada","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans","Noto Sans Kannada","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Malayalam","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 header{background:var(--band);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
 .top{display:block}
@@ -119,6 +119,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <button type="button" data-lang="mr" lang="mr">मराठी<small>Marathi</small></button>
     <button type="button" data-lang="ta" lang="ta">தமிழ்<small>Tamil</small></button>
     <button type="button" data-lang="te" lang="te">తెలుగు<small>Telugu</small></button>
+    <button type="button" data-lang="ml" lang="ml">മലയാളം<small>Malayalam</small></button>
   </div>
 </div></div>
 <header><div class="wrap">
@@ -131,7 +132,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
   <div class="langs" id="langs" role="group" aria-label="Language">
     <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="hi" lang="hi">हिंदी</button>
-    <button type="button" data-lang="mr" lang="mr">मराठी</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="te" lang="te">తెలుగు</button>
+    <button type="button" data-lang="mr" lang="mr">मराठी</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="te" lang="te">తెలుగు</button><button type="button" data-lang="ml" lang="ml">മലയാളം</button>
   </div>
 </div></header>
 <p id="proto" data-t="proto"></p>
@@ -394,7 +395,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 /* Each language lives in its own file in lang/ and is loaded only when picked.
    English is always loaded: it is the fallback if a line is ever missing. */
-var STR = {}; var DRAFT_LANGS = ['hi','mr','ta','te'];
+var STR = {}; var DRAFT_LANGS = ['hi','mr','ta','te','ml'];
 </script>
 <script src="lang/en.js"></script>
 <script>
@@ -440,8 +441,8 @@ var CONFIG = {
 if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (protoEl) protoEl.style.display = 'none'; }
 
 (function(){
-  var LANGS = ['en','kn','hi','mr','ta','te'];
-  var NAMES = { kn:'ಕನ್ನಡ', hi:'हिंदी', mr:'मराठी', ta:'தமிழ்', te:'తెలుగు', en:'English' };
+  var LANGS = ['en','kn','hi','mr','ta','te','ml'];
+  var NAMES = { kn:'ಕನ್ನಡ', hi:'हिंदी', mr:'मराठी', ta:'தமிழ்', te:'తెలుగు', ml:'മലയാളം', en:'English' };
   // Report languages offered for now; Marathi, Tamil, Telugu default to English until reviewed.
   var REPORT_DEFAULT = { kn:'Kannada', hi:'Hindi' };
   var uiLang = 'kn';
