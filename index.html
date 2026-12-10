@@ -33,6 +33,15 @@ header{background:var(--band);color:#fff;padding-top:calc(env(safe-area-inset-to
 .langs.open{display:grid}
 .langs button{min-height:52px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:var(--band)}
+#pickLang{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 0 24px}
+#pickLang.on{display:block}
+#pickLang h1{margin:0 0 6px;font-size:1.35rem;line-height:1.3;color:var(--band)}
+#pickLang .sub{margin:0 0 16px;font-size:.95rem;color:var(--ink)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick button{display:block;width:100%;min-height:84px;border-radius:14px;border:3px solid var(--band);background:#fff;color:var(--band);font:inherit;font-weight:800;font-size:1.35rem;line-height:1.2;cursor:pointer;padding:8px}
+.pick button small{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-top:4px}
+.pick button[aria-pressed=true]{background:var(--band);color:#fff}
+.pick button[aria-pressed=true] small{color:#fff}
 #draft{display:none;background:var(--saffron);color:#1a0f00;font-weight:700;font-size:.9rem;padding-block:8px;margin:0}
 body.is-draft #draft{display:block}
 main{padding-bottom:40px}
@@ -100,17 +109,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </style>
 </head>
 <body>
+<div id="pickLang" role="dialog" aria-modal="true" aria-labelledby="pickTitle"><div class="wrap">
+  <h1 id="pickTitle">Choose your language<br>ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ · भाषा चुनें</h1>
+  <p class="sub">You can change it any time with the 🌐 button at the top.</p>
+  <div class="pick">
+    <button type="button" data-lang="en" lang="en">English<small>English</small></button>
+    <button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ<small>Kannada</small></button>
+    <button type="button" data-lang="hi" lang="hi">हिंदी<small>Hindi</small></button>
+    <button type="button" data-lang="mr" lang="mr">मराठी<small>Marathi</small></button>
+    <button type="button" data-lang="ta" lang="ta">தமிழ்<small>Tamil</small></button>
+    <button type="button" data-lang="te" lang="te">తెలుగు<small>Telugu</small></button>
+  </div>
+</div></div>
 <header><div class="wrap">
   <div class="top">
     <div><p class="brand">Medical Opinion</p><p class="tag">Cell Health Medical Centre, Bengaluru</p></div>
     <div class="tools">
-      <button type="button" id="langBtn" aria-expanded="false" aria-controls="langs" aria-label="Language">🌐 <span id="langName">ಕನ್ನಡ</span></button>
+      <button type="button" id="langBtn" aria-expanded="false" aria-controls="langs" aria-label="Language">🌐 <span id="langName">ಕನ್ನಡ</span> ▾</button>
       <button type="button" id="bigtext" aria-pressed="false" aria-label="Large text">A+</button>
     </div>
   </div>
   <div class="langs" id="langs" role="group" aria-label="Language">
-    <button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="mr" lang="mr">मराठी</button>
-    <button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="te" lang="te">తెలుగు</button><button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="hi" lang="hi">हिंदी</button>
+    <button type="button" data-lang="mr" lang="mr">मराठी</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button><button type="button" data-lang="te" lang="te">తెలుగు</button>
   </div>
 </div></header>
 <p id="proto" data-t="proto"></p>
@@ -419,7 +440,7 @@ var CONFIG = {
 if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (protoEl) protoEl.style.display = 'none'; }
 
 (function(){
-  var LANGS = ['kn','hi','mr','ta','te','en'];
+  var LANGS = ['en','kn','hi','mr','ta','te'];
   var NAMES = { kn:'ಕನ್ನಡ', hi:'हिंदी', mr:'मराठी', ta:'தமிழ்', te:'తెలుగు', en:'English' };
   // Report languages offered for now; Marathi, Tamil, Telugu default to English until reviewed.
   var REPORT_DEFAULT = { kn:'Kannada', hi:'Hindi' };
@@ -451,7 +472,7 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     uiLang = STR[l] ? l : 'en';
     document.documentElement.lang = uiLang;
     document.getElementById('langName').textContent = NAMES[uiLang];
-    langs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === uiLang)); });
+    document.querySelectorAll('#langs button, #pickLang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === uiLang)); });
     document.body.classList.toggle('is-draft', DRAFT_LANGS.indexOf(uiLang) >= 0);
     document.querySelectorAll('[data-t]').forEach(function(el){
       var k = el.getAttribute('data-t');
@@ -478,10 +499,17 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
   try { saved = localStorage.getItem('mo-lang'); } catch(e) {}
   setLang(saved || 'kn');
 
-  langBtn.addEventListener('click', function(){
-    var open = !langs.classList.contains('open');
-    langs.classList.toggle('open', open);
-    langBtn.setAttribute('aria-expanded', String(open));
+  // First open on a phone: a big language chooser, before anything else.
+  // The 🌐 button at the top of every screen opens the same chooser again.
+  var pick = document.getElementById('pickLang');
+  function openPick(){ pick.classList.add('on'); langBtn.setAttribute('aria-expanded','true'); var c = pick.querySelector('button[aria-pressed=true]') || pick.querySelector('button'); c.focus(); }
+  if (!saved) { openPick(); pick.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed','false'); }); }
+  langBtn.addEventListener('click', openPick);
+  pick.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-lang]'); if (!b) return;
+    var l = b.getAttribute('data-lang');
+    setLang(l); try{ localStorage.setItem('mo-lang', l); }catch(err){}
+    pick.classList.remove('on'); langBtn.setAttribute('aria-expanded','false'); langBtn.focus();
   });
   langs.addEventListener('click', function(e){
     var b = e.target.closest('button[data-lang]'); if (!b) return;
