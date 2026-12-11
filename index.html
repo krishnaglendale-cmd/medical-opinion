@@ -218,6 +218,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <ol>
       <li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li><li data-t="c4"></li>
       <li data-t="c5"></li><li data-t="c6"></li><li data-t="c7" data-html></li><li data-t="c8"></li>
+      <li data-t="srvConsent" id="srvCon" style="display:none"></li>
     </ol>
     <label class="q" data-t="who"></label>
     <div class="chips">
@@ -239,7 +240,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   <div class="card">
     <h2 data-t="codeTitle"></h2>
     <p class="note" data-t="codeSub"></p>
-    <p class="warn">Prototype test code: 1210 2026</p>
     <input type="text" id="codeIn" class="codein" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="0000 0000" aria-labelledby="codeTitleLbl">
     <p class="err" id="codeBad" style="display:none" data-t="codeBad"></p>
     <button class="btn primary" type="button" id="codeGo" data-t="codeGo"></button>
@@ -347,9 +347,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <!-- SEND -->
 <section class="screen" id="send">
   <div class="card">
-    <h2 data-t="sendTitle"></h2>
-    <p data-t="sendBody"></p>
+    <h2 data-t="sendTitle" id="sendTitle"></h2>
+    <p data-t="sendBody" id="sendBody"></p>
     <div class="caseid"><span data-t="caseLabel"></span><b class="caseNo"></b></div>
+    <!-- LIVE SERVER ONLY: hidden unless CONFIG.server is filled in -->
+    <div id="srvBox" style="display:none">
+      <button class="btn primary" type="button" id="srvBtn" data-t="srvSend"></button>
+      <p class="note" id="srvProg" style="display:none" aria-live="polite"></p>
+      <p class="err" id="srvErr" style="display:none" aria-live="assertive"></p>
+      <p class="okmsg" id="srvOk" style="display:none" data-t="srvSent"></p>
+      <p class="note" data-t="srvWaNote"></p>
+    </div>
     <pre class="msg" id="msg"></pre>
     <a class="btn primary" id="waBtn" target="_blank" rel="noopener" data-t="wa"></a>
     <p class="note blank" id="waMissing" style="display:none" data-t="waMissing"></p>
@@ -358,7 +366,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <button class="btn ghost" type="button" id="copyBtn" data-t="copy"></button>
     <a class="btn ghost" href="#pay" data-t="back"></a>
     <button class="btn ghost" type="button" id="newCase" data-t="newCase"></button>
-    <p class="note" data-t="nosave"></p>
+    <p class="note" data-t="nosave" id="nosave"></p>
   </div>
 </section>
 
@@ -404,7 +412,7 @@ var CONFIG = {
   // PROTOTYPE: shows "Prototype, not for patients" at the top of every screen.
   // Set to false only when the service really opens to patients.
   prototype: true,
-  whatsappNumber: "",   // e.g. "9198xxxxxxxx" (country code, no + or spaces)
+  whatsappNumber: "919019426451",   // e.g. "9198xxxxxxxx" (country code, no + or spaces)
   doctorName: "",
   kmcNo: "",
   keepMonths: "",       // how many months files are kept (consent point 7)
@@ -415,9 +423,18 @@ var CONFIG = {
   // Make new codes with tools/code-maker.html (kept outside the app, never published).
   // If this list is empty the app asks for no code.
   accessCodes: [
-    // DEMO CODE ONLY (1210 2026). This page is public: a code checked inside it is not real protection.
-    { h: "d495b3a7bb4bf622fd5e544a862e2ece5020809ebe8b55acd6d6c24b4ad565a0", until: "2027-03-31", who: "demo" }
+    // Server mode: codes are checked on the server, none are kept in this public page.
   ],
+
+  // LIVE SERVER (Supabase). Both blank = OFF: the app works exactly as before and
+  // sends nothing anywhere. To switch on, paste the two values from the Supabase
+  // dashboard (the Connect button, or Settings > API Keys): the Project URL, and the
+  // "publishable" key (sb_publishable_...). That key is meant to be public; the access
+  // rules on the server do the guarding. NEVER put the "secret" (sb_secret_...) or
+  // "service_role" key here.
+  // When on, access codes are checked by the server (the accessCodes list below is
+  // not used), the case number comes from the server, and reports are uploaded.
+  server: { url: "https://cfrvjmbeqebqtfnchvqg.supabase.co", anonKey: "sb_publishable_YEIeJqXQygQM8MJc_vrtWA_yTyRMHQN" },
 
   // SECOND AI OPINION (later). The Google key must never be put in this app: anyone
   // can read an app's files. It will live on our own small server; this is that
@@ -451,6 +468,17 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
   function t(k){ return (STR[uiLang] && STR[uiLang][k]) || STR.en[k] || ''; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function blank(v){ return v ? esc(v) : '<span class="blank">___</span>'; }
+
+  // ---------- Live server: on only when CONFIG.server has both values ----------
+  var SRV = !!(CONFIG.server && CONFIG.server.url && CONFIG.server.anonKey);
+  if (SRV) {
+    document.getElementById('sendTitle').setAttribute('data-t', 'srvTitle');
+    document.getElementById('sendBody').setAttribute('data-t', 'srvBody');
+    document.getElementById('nosave').setAttribute('data-t', 'srvSave');
+    document.getElementById('srvCon').style.display = '';
+    document.getElementById('srvBox').style.display = '';
+    document.getElementById('shareBtn').style.display = 'none';
+  }
 
   function fillCfg(){
     document.querySelectorAll('[data-cfg]').forEach(function(el){
@@ -558,17 +586,32 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     for (var i = 0; i < list.length; i++) if (list[i].h === h && (!list[i].until || list[i].until >= today())) return list[i];
     return null;
   }
-  function needCode(){ return (CONFIG.accessCodes || []).length > 0 && !codeOK; }
+  function needCode(){ if (SRV) return !srv.caseNo; return (CONFIG.accessCodes || []).length > 0 && !codeOK; }
   // A code that worked before is remembered as its fingerprint only, and checked
   // against the list again each time, so a removed or expired code stops working.
-  try {
+  if (!SRV) try {
     var rem = localStorage.getItem('mo-code');
     if (rem) { var hit = findCode(rem); if (hit) { codeOK = true; codeWho = hit.who || ''; } else localStorage.removeItem('mo-code'); }
   } catch(e) {}
   var codeIn = document.getElementById('codeIn'), codeBad = document.getElementById('codeBad');
+  function codeErr(k){ codeBad.setAttribute('data-t', k); codeBad.textContent = t(k); codeBad.style.display = 'block'; }
   function tryCode(){
     var d = digitsOnly(codeIn.value);
     codeBad.style.display = 'none';
+    if (SRV) {
+      if (d.length !== 8) { codeErr('codeBad'); return Promise.resolve(false); }
+      var go = document.getElementById('codeGo'); go.disabled = true;
+      return srvRpc('redeem_code', { p_code: d }).then(function(r){
+        if (r && r.ok) {
+          srv.caseUuid = r.case_id; srv.caseNo = r.case_no; delete srv.sent; srvStore();
+          caseId = r.case_no; showCase(); codeIn.value = '';
+          location.hash = '#intake'; show();
+          return true;
+        }
+        codeErr(r && r.reason === 'wait' ? 'srvWait' : 'codeBad');
+        return false;
+      }, function(){ codeErr('netErr'); return false; }).then(function(v){ go.disabled = false; return v; });
+    }
     if (d.length !== 8 || !window.crypto || !crypto.subtle) { codeBad.style.display = 'block'; return Promise.resolve(false); }
     return codeHash(d).then(function(h){
       var hit = findCode(h);
@@ -605,17 +648,62 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
   }
   function caseShown(){ return caseId ? caseId.slice(0,4) + '-' + caseId.slice(4,8) + '-' + caseId.slice(8) : ''; }
   function showCase(){ document.querySelectorAll('.caseNo').forEach(function(el){ el.textContent = caseShown(); }); }
+  // ---------- Live server: sign-in, calls, remembered case ----------
+  // Each phone gets its own guest sign-in from the server: no name, email or phone
+  // number. Only that sign-in can add files to, or read, its own case.
+  var srv = {};
+  function srvStore(){ try { localStorage.setItem('mo-srv', JSON.stringify(srv)); } catch(e) {} }
+  function srvCall(path, o){
+    o = o || {};
+    var h = { apikey: CONFIG.server.anonKey };
+    if (o.auth !== false && srv.at) h.Authorization = 'Bearer ' + srv.at;
+    if (o.json !== undefined) h['Content-Type'] = 'application/json';
+    for (var k in (o.headers || {})) h[k] = o.headers[k];
+    return fetch(CONFIG.server.url.replace(/\/+$/, '') + path, { method: 'POST', headers: h,
+      body: o.json !== undefined ? JSON.stringify(o.json) : o.body });
+  }
+  function srvJSON(res){
+    return res.text().then(function(tx){ var d = null; try { d = tx ? JSON.parse(tx) : null; } catch(e) {} return { ok: res.ok, status: res.status, data: d }; });
+  }
+  function srvSession(){
+    var now = Date.now() / 1000;
+    if (srv.at && srv.exp && srv.exp - now > 60) return Promise.resolve();
+    var p = srv.rt ? srvCall('/auth/v1/token?grant_type=refresh_token', { auth: false, json: { refresh_token: srv.rt } })
+                   : srvCall('/auth/v1/signup', { auth: false, json: {} });
+    return p.then(srvJSON).then(function(r){
+      if (!r.ok || !r.data || !r.data.access_token) {
+        // A lapsed sign-in with no case waiting: just start a fresh one.
+        if (srv.rt && !srv.caseNo) { srv = {}; srvStore(); return srvSession(); }
+        throw new Error('signin ' + r.status);
+      }
+      srv.at = r.data.access_token; srv.rt = r.data.refresh_token;
+      srv.exp = r.data.expires_at || (now + (r.data.expires_in || 3600));
+      srvStore();
+    });
+  }
+  function srvRpc(name, args){
+    return srvSession().then(function(){ return srvCall('/rest/v1/rpc/' + name, { json: args }); }).then(srvJSON)
+      .then(function(r){ if (!r.ok) throw new Error(name + ' ' + r.status); return r.data; });
+  }
+  if (SRV) {
+    try { srv = JSON.parse(localStorage.getItem('mo-srv') || '{}') || {}; } catch(e) { srv = {}; }
+    // A case already sent is finished: the next case needs a new code.
+    if (srv.sent) { delete srv.caseUuid; delete srv.caseNo; delete srv.sent; srvStore(); }
+    if (srv.caseNo) caseId = srv.caseNo;
+  }
+
   window.__luhnOK = function(id){ id = String(id).replace(/\D/g,''); return luhnDigit(id.slice(0,-1)) === id.slice(-1); };
 
   // ---------- Reports ----------
   // Photos and PDFs stay in this phone's memory only while the app is open.
   // They leave the phone only when the person sends them.
   var TYPES = ['blood','scanrep','angio','echo','ecg','rx','dis','film','other'];
+  function rndKey(){ var a = new Uint8Array(3); try { crypto.getRandomValues(a); } catch(e) { a = [Math.random()*256|0, Math.random()*256|0, Math.random()*256|0]; } return Array.prototype.map.call(a, function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }
   var reps = [];
   function addFiles(list){
     Array.prototype.forEach.call(list || [], function(f){
       if (!f) return;
-      var r = { file: f, type: '', name: '', url: '', small: false };
+      var r = { file: f, type: '', name: '', url: '', small: false, key: rndKey() };
       if (/^image\//.test(f.type) && window.URL && URL.createObjectURL) {
         try { r.url = URL.createObjectURL(f); } catch(e) {}
       }
@@ -729,7 +817,7 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     if (GATED.indexOf(id) >= 0 && !consented) id = 'consent';
     else if (id !== 'code' && GATED.indexOf(id) >= 0 && needCode()) id = 'code';
     if (id === 'code' && !needCode() && consented) id = 'intake';
-    if (id === 'intake' && !caseId) { newCaseId(); showCase(); }
+    if (id === 'intake' && !caseId) { if (!SRV) newCaseId(); showCase(); }
     if ((id === 'scan' || id === 'pay' || id === 'send') && !val('pname')) id = 'intake';
     if (id === 'send' && !paid) id = 'pay';
     if (paid && paidFee !== feeRs()) { paid = false; if (id === 'send') id = 'pay'; }
@@ -785,15 +873,25 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     });
     lines.push('Report photos follow in this chat, named with the case number.');
     var text = lines.join('\n');
+    if (SRV) {
+      // The form and reports went to the server; WhatsApp carries only the case number and name.
+      text = ['Medical Opinion · case number: ' + caseShown(),
+              'Patient name: ' + (val('pname') || '-'),
+              'Form and ' + reps.length + ' report(s) sent in the app.'].join('\n');
+    }
     document.getElementById('msg').textContent = text;
     var wa = document.getElementById('waBtn');
-    if (CONFIG.whatsappNumber) {
+    if (SRV) {
+      document.getElementById('srvBtn').style.display = srv.sent ? 'none' : '';
+      document.getElementById('srvOk').style.display = srv.sent ? 'block' : 'none';
+    }
+    if (CONFIG.whatsappNumber && (!SRV || srv.sent)) {
       wa.href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(text);
       wa.removeAttribute('aria-disabled'); wa.style.pointerEvents = ''; wa.style.opacity = '';
       document.getElementById('waMissing').style.display = 'none';
     } else {
       wa.removeAttribute('href'); wa.setAttribute('aria-disabled','true'); wa.style.pointerEvents = 'none'; wa.style.opacity = '.45';
-      document.getElementById('waMissing').style.display = 'block';
+      document.getElementById('waMissing').style.display = CONFIG.whatsappNumber ? 'none' : 'block';
     }
   }
 
@@ -813,6 +911,65 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     } else { no.textContent = t('shareNo'); no.style.display = 'block'; }
   });
 
+  // ---------- Live server: send the case ----------
+  // Uploads each report into this case's own folder, then hands in the form.
+  // If the signal drops, pressing Send again carries on: files already in are skipped.
+  function mimeOf(r){
+    if (r.file.type) return r.file.type;
+    return /\.pdf$/i.test(r.file.name || '') ? 'application/pdf' : 'image/jpeg';
+  }
+  function srvPath(r, i){ return srv.caseNo + '/' + fileName(r, i).replace(/^\d+-/, '').replace(/(\.[a-z0-9]+)$/, '-' + r.key + '$1'); }
+  function srvErrShow(k){ var e = document.getElementById('srvErr'); e.setAttribute('data-t', k); e.textContent = t(k); e.style.display = 'block'; }
+  var sending = false;
+  function srvSend(){
+    if (sending || srv.sent || !srv.caseUuid) return Promise.resolve(false);
+    var btn = document.getElementById('srvBtn'), prog = document.getElementById('srvProg');
+    document.getElementById('srvErr').style.display = 'none';
+    if (!reps.length) { srvErrShow('noReports'); return Promise.resolve(false); }
+    sending = true; btn.disabled = true;
+    var list = reps.map(function(r, i){ return { r: r, path: srvPath(r, i), type: r.type || '', name: r.name || '' }; });
+    var i = 0;
+    function next(){
+      if (i >= list.length) return Promise.resolve();
+      prog.textContent = t('srvSending').replace('{n}', i + 1).replace('{t}', list.length); prog.style.display = 'block';
+      var f = list[i];
+      return srvSession().then(function(){
+        return srvCall('/storage/v1/object/reports/' + f.path.split('/').map(encodeURIComponent).join('/'),
+          { body: f.r.file, headers: { 'Content-Type': mimeOf(f.r), 'x-upsert': 'false' } });
+      }).then(srvJSON).then(function(r){
+        var dup = r.status === 409 || (r.data && (String(r.data.statusCode) === '409' || /duplicate|already exists/i.test(String(r.data.error || r.data.message || ''))));
+        if (!r.ok && !dup) throw new Error('upload ' + r.status);
+        i++; return next();
+      });
+    }
+    var ill = Array.prototype.map.call(document.querySelectorAll('#ill input:checked'), function(c){ return c.value; });
+    if (val('illOther')) ill.push(val('illOther'));
+    return next().then(function(){
+      return srvRpc('submit_case', {
+        p_case: srv.caseUuid, p_patient_name: val('pname'), p_app_lang: uiLang,
+        p_intake: { age: val('age'), sex: radio('sex'), question: val('q'), doctor_said: val('said'), when: val('when'),
+                    trouble_now: val('now'), illness: ill, allergy: val('allergy'), pregnancy: radio('preg'),
+                    report_lang: radio('lang'), voice_note: radio('voice') },
+        p_consent: { agreed: consented, version: 'consent-v1', who: radio('who'), improve: radio('improve'), lang: uiLang,
+                     phone_time: new Date().toISOString(),
+                     shown: ['c1','c2','c3','c4','c5','c6','c7','c8','srvConsent'].map(function(k){ return t(k).replace('{keep}', CONFIG.keepMonths || '___'); }) },
+        p_fee_rs: feeRs(), p_fee_tier: feeTier(),
+        p_files: list.map(function(f){ return { path: f.path, type: f.type, name: f.name }; })
+      });
+    }).then(function(r){
+      if (!r || !r.ok) throw new Error('submit ' + (r && r.reason));
+      srv.sent = true; srvStore(); sending = false; btn.disabled = false; prog.style.display = 'none';
+      buildMessage();
+      return true;
+    }).catch(function(e){
+      sending = false; btn.disabled = false; prog.style.display = 'none';
+      srvErrShow(e instanceof TypeError ? 'netErr' : 'srvFail');
+      return false;
+    });
+  }
+  document.getElementById('srvBtn').addEventListener('click', function(){ srvSend(); });
+  window.__srvSend = srvSend;
+
   // Start a new case: clears this person's form and reports from the phone's memory.
   // Two taps, so one stray tap does not lose the case.
   var nc = document.getElementById('newCase'), ncArmed = false;
@@ -823,6 +980,14 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     document.getElementById('pname').value = '';
     reps.forEach(function(r){ if (r.url) { try { URL.revokeObjectURL(r.url); } catch(e) {} } });
     reps = []; drawReps(); paid = false; paidFee = 0;
+    document.getElementById('srvErr').style.display = 'none';
+    if (SRV) {
+      // On the server each case starts with a code, so the next case asks for one.
+      delete srv.caseUuid; delete srv.caseNo; delete srv.sent; srvStore();
+      caseId = ''; showCase();
+      location.hash = '#code'; show();
+      return;
+    }
     newCaseId(); showCase();
     location.hash = '#intake'; show();
   });

@@ -156,5 +156,16 @@ STR.hi = {
  "paidOK": "Payment हो गया (test)। अब case भेज सकते हैं।",
  "fee_basic": "Blood, urine, ECG या prescription",
  "fee_scan": "Scan, echo या Doppler report, या discharge summary",
- "fee_complex": "Angiogram, या 4 या ज़्यादा reports"
+ "fee_complex": "Angiogram, या 4 या ज़्यादा reports",
+ "srvTitle": "डॉक्टर को भेजें",
+ "srvBody": "नीचे का बटन दबाकर अपना फ़ॉर्म और रिपोर्ट हमारे डॉक्टर को भेजें। फिर हमें WhatsApp करें, ताकि हम opinion आपको वहीं भेज सकें।",
+ "srvSend": "डॉक्टर को भेजें",
+ "srvSending": "{t} में से रिपोर्ट {n} भेज रहे हैं। कृपया ऐप खुला रखें।",
+ "srvSent": "भेज दिया। आपका फ़ॉर्म और रिपोर्ट हमारे डॉक्टर तक पहुँच गए हैं।",
+ "srvFail": "भेजा नहीं जा सका। आपका फ़ॉर्म यहीं है। कृपया फिर से भेजें दबाएँ।",
+ "srvWaNote": "भेजने के बाद अपने Case नंबर के साथ हमें WhatsApp करें। opinion हम उसी chat में भेजेंगे।",
+ "srvSave": "भेजें दबाने पर आपका फ़ॉर्म और रिपोर्ट हमारे server पर जाते हैं। उन्हें सिर्फ़ हमारी medical team खोल सकती है।",
+ "srvConsent": "आपके case के लिए आपका फ़ॉर्म और रिपोर्ट हमारे server पर रखे जाते हैं। उन्हें सिर्फ़ हमारी medical team खोल सकती है।",
+ "srvWait": "बहुत बार गलत code डाला गया। कृपया एक घंटा रुककर फिर कोशिश करें, या हमसे पूछें।",
+ "netErr": "इंटरनेट नहीं है। कृपया जाँचें और फिर कोशिश करें।"
 };

@@ -3,4 +3,4 @@
 Test version of the Medical Opinion phone app from Cell Health Medical Centre, Bengaluru.
 Prototype, for testing only. Not for patients.
 
-The access code here is a demo code. No patient data is stored in this site.
+Access codes are checked on the server. Forms and reports go to a private store in India (Mumbai); this site itself holds no patient data.

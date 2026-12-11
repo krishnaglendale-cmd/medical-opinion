@@ -156,5 +156,16 @@ STR.en = {
  "paidOK": "Payment received (test). You can send the case now.",
  "fee_basic": "Blood, urine, ECG or prescription",
  "fee_scan": "Scan, echo or Doppler report, or discharge summary",
- "fee_complex": "Angiogram, or 4 or more reports"
+ "fee_complex": "Angiogram, or 4 or more reports",
+ "srvTitle": "Send to the doctor",
+ "srvBody": "Press the button below to send your form and reports to our doctor. Then message us on WhatsApp, so we can send the opinion to you.",
+ "srvSend": "Send to the doctor",
+ "srvSending": "Sending report {n} of {t}. Please keep the app open.",
+ "srvSent": "Sent. Our doctor has your form and reports.",
+ "srvFail": "Could not send. Your form is still here. Please press Send again.",
+ "srvWaNote": "After sending, message us on WhatsApp with your case number. We send the opinion in that chat.",
+ "srvSave": "When you press Send, your form and reports go to our server. Only our medical team can open them.",
+ "srvConsent": "Your form and reports are kept on our server for your case. Only our medical team can open them.",
+ "srvWait": "Too many wrong codes. Please wait one hour and try again, or ask us for help.",
+ "netErr": "No internet connection. Please check it and try again."
 };
