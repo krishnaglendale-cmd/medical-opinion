@@ -3,7 +3,7 @@
    Rules: plain everyday words, respectful form, no frightening words, never a guarantee.
    {keep} = months files are kept (filled from settings). */
 STR.hi = {
- "sub": "दूसरा Opinion · Health Check",
+ "sub": "दूसरा Medical Opinion · Health Check",
  "nocomm": "हम कभी कोई कमीशन नहीं लेते। जो डॉक्टर आपको राय देते हैं, वे आपका ऑपरेशन नहीं करेंगे।",
  "dr": "डॉक्टर",
  "drDesc": "राय देने वाले डॉक्टरों की लिस्ट यहाँ आएगी।",

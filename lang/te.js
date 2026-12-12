@@ -3,7 +3,7 @@
    Rules: plain everyday words, respectful form, no frightening words, never a guarantee.
    {keep} = months files are kept (filled from settings). */
 STR.te = {
- "sub": "మరో అభిప్రాయం · Health Check",
+ "sub": "మరో వైద్య అభిప్రాయం · Health Check",
  "nocomm": "మేము ఎప్పుడూ కమిషన్ తీసుకోము. మీకు అభిప్రాయం చెప్పే డాక్టర్ మీ ఆపరేషన్ చేయరు.",
  "dr": "డాక్టర్లు",
  "drDesc": "అభిప్రాయం చెప్పే డాక్టర్ల జాబితా ఇక్కడ వస్తుంది.",

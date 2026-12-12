@@ -3,7 +3,7 @@
    Rules: plain everyday words, respectful form, no frightening words, never a guarantee.
    {keep} = months files are kept (filled from settings). */
 STR.mr = {
- "sub": "दुसरं मत · Health Check",
+ "sub": "दुसरं वैद्यकीय मत · Health Check",
  "nocomm": "आम्ही कधीही कमिशन घेत नाही. तुम्हाला मत देणारे डॉक्टर तुमचं ऑपरेशन करणार नाहीत.",
  "dr": "डॉक्टर",
  "drDesc": "मत देणाऱ्या डॉक्टरांची यादी इथे येईल.",
