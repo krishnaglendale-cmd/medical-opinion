@@ -168,5 +168,9 @@ STR.en = {
  "srvSave": "When you press Send, your form and reports go to our server. Only our medical team can open them.",
  "srvConsent": "Your form and reports are kept on our server for your case. Only our medical team can open them.",
  "srvWait": "Too many wrong codes. Please wait one hour and try again, or ask us for help.",
- "netErr": "No internet connection. Please check it and try again."
+ "netErr": "No internet connection. Please check it and try again.",
+ "tryGo": "Just try it, no code",
+ "trySub": "To look around, try it without a code. Nothing is sent and no opinion is given yet.",
+ "tryNote": "Try-out only. Your photos stay on this phone. Nothing is sent and no opinion is given yet.",
+ "tryCase": "TRY-OUT"
 };

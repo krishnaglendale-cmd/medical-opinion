@@ -244,6 +244,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <input type="text" id="codeIn" class="codein" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="0000 0000" aria-labelledby="codeTitleLbl">
     <p class="err" id="codeBad" style="display:none" data-t="codeBad"></p>
     <button class="btn primary" type="button" id="codeGo" data-t="codeGo"></button>
+    <button class="btn ghost" type="button" id="tryGo" data-t="tryGo"></button>
+    <p class="note" data-t="trySub"></p>
     <a class="btn ghost" href="#consent" data-t="back"></a>
   </div>
 </section>
@@ -324,7 +326,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <div id="reps"></div>
     <p class="warn" id="filmWarn" style="display:none" data-t="filmNote"></p>
     <p class="warn" id="nameWarn" style="display:none" data-t="nameWarn"></p>
-    <a class="btn primary" href="#pay" data-t="next"></a>
+    <p class="warn" id="tryNote" style="display:none" data-t="tryNote"></p>
+    <a class="btn primary" href="#pay" id="scanNext" data-t="next"></a>
     <a class="btn ghost" href="#intake" data-t="back"></a>
   </div>
 </section>
@@ -625,6 +628,13 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     });
   }
   document.getElementById('codeGo').addEventListener('click', function(){ tryCode(); });
+  // TRY-OUT: anyone can walk through the questions and the scan screen without a
+  // code. Nothing is uploaded, saved on the server, sent to the report reader or
+  // paid for: the pay and send screens stay closed while trying out.
+  var tryMode = false;
+  document.getElementById('tryGo').addEventListener('click', function(){
+    tryMode = true; consented = true; showCase(); location.hash = '#intake'; show();
+  });
   codeIn.addEventListener('keydown', function(e){ if (e.key === 'Enter') tryCode(); });
   window.__tryCode = tryCode;
 
@@ -647,7 +657,7 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     do { crypto.getRandomValues(a); d = String(a[0] % 100000000); } while (d.length < 8 || d[0] === '0');
     caseId = d + luhnDigit(d);
   }
-  function caseShown(){ return caseId ? caseId.slice(0,4) + '-' + caseId.slice(4,8) + '-' + caseId.slice(8) : ''; }
+  function caseShown(){ if (!caseId && tryMode) return t('tryCase'); return caseId ? caseId.slice(0,4) + '-' + caseId.slice(4,8) + '-' + caseId.slice(8) : ''; }
   function showCase(){ document.querySelectorAll('.caseNo').forEach(function(el){ el.textContent = caseShown(); }); }
   // ---------- Live server: sign-in, calls, remembered case ----------
   // Each phone gets its own guest sign-in from the server: no name, email or phone
@@ -770,7 +780,7 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
 
   // Patient's name is needed so every report can be matched to the right person.
   document.getElementById('toScan').addEventListener('click', function(e){
-    var ok = !!val('pname');
+    var ok = tryMode || !!val('pname');
     document.getElementById('pnameBad').style.display = ok ? 'none' : 'block';
     if (!ok) { e.preventDefault(); document.getElementById('pname').focus(); }
   });
@@ -816,14 +826,17 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
     var id = (location.hash || '#home').slice(1);
     if (!document.getElementById(id) || !document.getElementById(id).classList.contains('screen')) id = 'home';
     if (GATED.indexOf(id) >= 0 && !consented) id = 'consent';
-    else if (id !== 'code' && GATED.indexOf(id) >= 0 && needCode()) id = 'code';
+    else if (id !== 'code' && GATED.indexOf(id) >= 0 && needCode() && !tryMode) id = 'code';
+    if (tryMode && (id === 'pay' || id === 'send')) id = 'scan';
     if (id === 'code' && !needCode() && consented) id = 'intake';
     if (id === 'intake' && !caseId) { if (!SRV) newCaseId(); showCase(); }
-    if ((id === 'scan' || id === 'pay' || id === 'send') && !val('pname')) id = 'intake';
+    if ((id === 'scan' || id === 'pay' || id === 'send') && !val('pname') && !tryMode) id = 'intake';
     if (id === 'send' && !paid) id = 'pay';
     if (paid && paidFee !== feeRs()) { paid = false; if (id === 'send') id = 'pay'; }
     if (id === 'pay') drawPay();
-    if (id === 'scan') updateReps();
+    if (id === 'scan') { updateReps();
+      document.getElementById('tryNote').style.display = tryMode ? 'block' : 'none';
+      document.getElementById('scanNext').style.display = tryMode ? 'none' : ''; }
     if (id === 'send') buildMessage();
     document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
     try { window.scrollTo(0,0); } catch(e) {}
