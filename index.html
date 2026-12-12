@@ -67,6 +67,7 @@ div.svc .ic{opacity:.6}
 .promise{font-weight:800;color:var(--green);background:var(--okbg);border-radius:12px;padding:10px 12px;margin:12px 0}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;text-align:center;border-radius:14px;padding:8px 14px;font:inherit;font-weight:800;font-size:1.15rem;margin:12px 0 0;cursor:pointer;text-decoration:none}
 .primary{background:var(--green);color:var(--bg);border:0}
+.try{background:#b45309;color:#fff;border:0}
 .ghost{background:var(--bg);color:var(--green);border:2px solid var(--green);font-weight:700;font-size:1.05rem;min-height:52px}
 .danger{background:var(--red);color:#fff;border:0}
 .flag{border:3px solid var(--red);background:var(--redbg)}
@@ -160,6 +161,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <h2><span data-t="dr"></span><span class="soon" data-t="soon"></span></h2>
     <p data-t="drDesc"></p>
   </div>
+  <a class="btn ghost" href="#howto" data-t="howBtn">How to use this app</a>
+</section>
+
+<!-- HOW TO USE: six plain steps -->
+<section class="screen" id="howto">
+  <div class="card">
+    <h1 data-t="howTitle">How to use this app</h1>
+    <ol>
+      <li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li>
+      <li data-t="how4"></li><li data-t="how5"></li><li data-t="how6"></li>
+    </ol>
+    <a class="btn primary" href="#so" data-t="howGo">Start</a>
+    <a class="btn ghost" href="#home" data-t="back"></a>
+  </div>
 </section>
 
 <!-- SECOND OPINION: what it is -->
@@ -244,8 +259,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <input type="text" id="codeIn" class="codein" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="0000 0000" aria-labelledby="codeTitleLbl">
     <p class="err" id="codeBad" style="display:none" data-t="codeBad"></p>
     <button class="btn primary" type="button" id="codeGo" data-t="codeGo"></button>
-    <button class="btn ghost" type="button" id="tryGo" data-t="tryGo"></button>
+    <button class="btn try" type="button" id="tryGo" data-t="tryGo">Press here to try (no code needed)</button>
     <p class="note" data-t="trySub"></p>
+    <a class="btn ghost" href="#howto" data-t="howBtn">How to use this app</a>
     <a class="btn ghost" href="#consent" data-t="back"></a>
   </div>
 </section>
@@ -469,7 +485,8 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
   var uiLang = 'kn';
   var langBtn = document.getElementById('langBtn'), langs = document.getElementById('langs');
 
-  function t(k){ return (STR[uiLang] && STR[uiLang][k]) || STR.en[k] || ''; }
+  var FB = {"tryGo": "Press here to try (no code needed)", "trySub": "No code? Press the orange button to look around and try the camera. Nothing is sent and no opinion is given yet.", "howBtn": "How to use this app", "howTitle": "How to use this app", "howGo": "Start", "how1": "Pick your language at the top of the screen.", "how2": "Press Second Opinion, then Start.", "how3": "Read the danger signs. If any one is true, press Yes and go to the hospital. If none, press No.", "how4": "Read the consent and press I agree.", "how5": "Type the case code we gave you and press Continue. No code yet? Press the orange button: Press here to try.", "how6": "Fill in the patient's details and press Next. Then add the reports: Take photo, Photo from gallery, or PDF report.", "tryNote": "Try-out only. Your photos stay on this phone. Nothing is sent and no opinion is given yet.", "tryCase": "TRY-OUT"};
+  function t(k){ return (STR[uiLang] && STR[uiLang][k]) || (STR.en && STR.en[k]) || FB[k] || ''; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function blank(v){ return v ? esc(v) : '<span class="blank">___</span>'; }
 

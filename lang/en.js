@@ -169,8 +169,17 @@ STR.en = {
  "srvConsent": "Your form and reports are kept on our server for your case. Only our medical team can open them.",
  "srvWait": "Too many wrong codes. Please wait one hour and try again, or ask us for help.",
  "netErr": "No internet connection. Please check it and try again.",
- "tryGo": "Just try it, no code",
- "trySub": "To look around, try it without a code. Nothing is sent and no opinion is given yet.",
+ "tryGo": "Press here to try (no code needed)",
+ "trySub": "No code? Press the orange button to look around and try the camera. Nothing is sent and no opinion is given yet.",
  "tryNote": "Try-out only. Your photos stay on this phone. Nothing is sent and no opinion is given yet.",
- "tryCase": "TRY-OUT"
+ "tryCase": "TRY-OUT",
+ "howBtn": "How to use this app",
+ "howTitle": "How to use this app",
+ "howGo": "Start",
+ "how1": "Pick your language at the top of the screen.",
+ "how2": "Press Second Opinion, then Start.",
+ "how3": "Read the danger signs. If any one is true, press Yes and go to the hospital. If none, press No.",
+ "how4": "Read the consent and press I agree.",
+ "how5": "Type the case code we gave you and press Continue. No code yet? Press the orange button: Press here to try.",
+ "how6": "Fill in the patient's details and press Next. Then add the reports: Take photo, Photo from gallery, or PDF report."
 };
