@@ -175,7 +175,7 @@ STR.en = {
  "tryCase": "TRY-OUT",
  "howBtn": "How to use this app",
  "howTitle": "How to use this app",
- "howGo": "Start",
+ "howGo": "Okay, start",
  "how1": "Pick your language at the top of the screen.",
  "how2": "Press Second Opinion, then Start.",
  "how3": "Read the danger signs. If any one is true, press Yes and go to the hospital. If none, press No.",
