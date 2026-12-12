@@ -3,6 +3,7 @@
    Rules: plain everyday words, respectful form, no frightening words, never a guarantee.
    {keep} = months files are kept (filled from settings). */
 STR.ta = {
+ "sub": "இன்னொரு கருத்து · Health Check",
  "nocomm": "நாங்கள் ஒருபோதும் கமிஷன் வாங்குவதில்லை. உங்களுக்குக் கருத்து சொல்லும் டாக்டர் உங்கள் ஆபரேஷனைச் செய்ய மாட்டார்.",
  "dr": "டாக்டர்கள்",
  "drDesc": "கருத்து சொல்லும் டாக்டர்களின் பட்டியல் இங்கே வரும்.",

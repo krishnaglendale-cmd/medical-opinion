@@ -3,6 +3,7 @@
    Rules: plain everyday words, respectful form, no frightening words, never a guarantee.
    {keep} = months files are kept (filled from settings). */
 STR.en = {
+ "sub": "Second opinion · Health check",
  "nocomm": "We never take any commission. The doctor who gives you the opinion will not do your operation.",
  "dr": "Doctors",
  "drDesc": "Doctors who give opinions will be listed here.",

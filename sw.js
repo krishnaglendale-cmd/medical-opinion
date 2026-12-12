@@ -2,7 +2,7 @@
 // It stores only the app's files, never anything the person types.
 // English and Kannada are stored at install; another language is stored
 // the first time someone picks it, so the download stays small.
-var CACHE = "medical-opinion-v9";
+var CACHE = "medical-opinion-v10";
 var FILES = ['./', './index.html', './lang/en.js', './lang/kn.js', './privacy.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); })); self.skipWaiting(); });

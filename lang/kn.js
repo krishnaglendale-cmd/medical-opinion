@@ -3,6 +3,7 @@
    Rules: plain everyday words, respectful form, no frightening words, never a guarantee.
    {keep} = months files are kept (filled from settings). */
 STR.kn = {
+ "sub": "ಮತ್ತೊಂದು Opinion · Health Check",
  "nocomm": "ನಾವು ಯಾವತ್ತೂ ಕಮಿಷನ್ ತಗೊಳ್ಳಲ್ಲ. ನಿಮಗೆ ಅಭಿಪ್ರಾಯ ಕೊಡೋ ಡಾಕ್ಟರ್ ನಿಮ್ಮ ಆಪರೇಷನ್ ಮಾಡಲ್ಲ.",
  "dr": "ಡಾಕ್ಟರ್ ಗಳು",
  "drDesc": "ಅಭಿಪ್ರಾಯ ಕೊಡೋ ಡಾಕ್ಟರ್ ಗಳ ಪಟ್ಟಿ ಇಲ್ಲಿ ಬರುತ್ತೆ.",
