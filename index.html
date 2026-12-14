@@ -318,6 +318,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <label><input type="radio" name="lang" value="Kannada" checked>ಕನ್ನಡ</label>
         <label><input type="radio" name="lang" value="Hindi">हिंदी</label>
         <label><input type="radio" name="lang" value="English">English</label>
+        <label><input type="radio" name="lang" value="Marathi">मराठी</label>
+        <label><input type="radio" name="lang" value="Tamil">தமிழ்</label>
+        <label><input type="radio" name="lang" value="Telugu">తెలుగు</label>
+        <label><input type="radio" name="lang" value="Malayalam">മലയാളം</label>
       </div>
       <label class="q" data-t="voice"></label>
       <div class="chips">
@@ -482,8 +486,8 @@ if (!CONFIG.prototype) { var protoEl = document.getElementById('proto'); if (pro
 (function(){
   var LANGS = ['en','kn','hi','mr','ta','te','ml'];
   var NAMES = { kn:'ಕನ್ನಡ', hi:'हिंदी', mr:'मराठी', ta:'தமிழ்', te:'తెలుగు', ml:'മലയാളം', en:'English' };
-  // Report languages offered for now; Marathi, Tamil, Telugu default to English until reviewed.
-  var REPORT_DEFAULT = { kn:'Kannada', hi:'Hindi' };
+  // All seven languages are offered for the report (Krish, 14 Dec 2026); the app's language is the default.
+  var REPORT_DEFAULT = { kn:'Kannada', hi:'Hindi', mr:'Marathi', ta:'Tamil', te:'Telugu', ml:'Malayalam' };
   var uiLang = 'kn';
   var langBtn = document.getElementById('langBtn'), langs = document.getElementById('langs');
 
