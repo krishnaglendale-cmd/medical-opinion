@@ -42,7 +42,7 @@ STR.en = {
  "conTitle": "Consent",
  "conSub": "Please read this before we look at your reports.",
  "c1": "Our doctor will look at the photos of reports and prescriptions you send.",
- "c2": "We use AI (computer help) to look up medical information. We do not give the AI your name, phone number or address.",
+ "c2": "AI (computer help) reads your reports and makes notes for our doctor. The form goes without your name, phone number or address. But your reports go as they are, so a name printed on them goes too. The AI may work on computers outside India.",
  "c3": "A registered doctor checks and signs the final report.",
  "c4": "We give our opinion from your reports only, without seeing you in person, so some things may be missed.",
  "c5": "This does not replace your doctor. We do not prescribe. Do not stop or change any medicine without asking your doctor.",
